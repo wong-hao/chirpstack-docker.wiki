@@ -86,16 +86,16 @@
         restart: unless-stopped
     ```
 
-    - frps
+    - frpc
     ```docker
     ---
     version: "3.1"
     services:
-      frps:
-        image: snowdreamtech/frps
-        container_name: frps
+      frpc:
+        image: snowdreamtech/frpc
+        container_name: frpc
         volumes:
-          - ./frps.ini:/etc/frp/frps.ini
+          - ./frpc/frpc.ini:/etc/frc/frpc.ini
         restart: always
         network_mode: "host"
     ```
