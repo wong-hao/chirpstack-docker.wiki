@@ -113,3 +113,9 @@
 
 ### 4 Influxdb
 1. recreate的时候需要删除configuration文件夹
+2. application里的Integration配置如下：
+   -  2.x
+   -  http://influxdb:8086/api/v2/write
+   -  my-org
+   -  my-bucket
+   -  my-super-secret-auth-token
