@@ -1,6 +1,7 @@
 ### 1 Docker
-1. [换源](http://testingpai.com/article/1607957866086)
-2. - Docker分离模式后台启动 ``docker-compose up -d``
+1. [安装docker-compose慢](https://blog.csdn.net/huiyanghu/article/details/82253886)
+2. [换源](http://testingpai.com/article/1607957866086)
+3. - Docker分离模式后台启动 ``docker-compose up -d``
    - 进入某个容器``docker exec -it  CONTAINER_ID  bash``
    - 停止后重新启动 ``restart: always``
    - 停止部分容器 ``docker ps -a`` + ``docker stop 容器ID``
@@ -17,8 +18,7 @@
     - 镜像:
       - 删除：docker rmi imageID (必须先删除与其绑定的容器)
       - 启动与其绑定的容器：docker run imageID
-  3. 常用软件配置
-3. - Mysql
+4. - Mysql
     ```docker
     # Use root/example as user/password credentials
       version: '3.1'
@@ -119,3 +119,11 @@
    -  my-org
    -  my-bucket
    -  my-super-secret-auth-token
+
+### 5 Grafana
+1. 数据源
+   - Name: InfluxDB
+   - Query Language: Flux
+   - URL: http://influxdb:8086/
+   - Organisation: my-org
+   - Default Bucket: my-bucket
