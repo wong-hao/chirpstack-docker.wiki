@@ -86,19 +86,7 @@
         restart: unless-stopped
     ```
 
-    - frpc
-    ```docker
-    ---
-    version: "3.1"
-    services:
-      frpc:
-        image: snowdreamtech/frpc
-        container_name: frpc
-        volumes:
-          - ./frpc/frpc.ini:/etc/frc/frpc.ini
-        restart: always
-        network_mode: "host"
-    ```
+    - [frp](https://github.com/wong-hao/chirpstack-docker/tree/master/frp)
 
 ### 2 Aliyun
 **[阿里云服务器配置](https://help.aliyun.com/document_detail/25475.html?spm=a2c4g.11186623.2.14.81c071afVJYuXn#allowRemoteAccess)**
