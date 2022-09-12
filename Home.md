@@ -8,7 +8,7 @@
    - 停止所有容器 ``docker stop $(docker ps -aq)``
    - 删除所有容器``docker rm $(docker ps -aq)``
    - 查看日志方法：与Debian不同，不通过命令行
-     - 显示部分容器日志 ``docker logs -f <container_ID> --since="2022-05-19"``
+     - 显示部分容器日志 ``docker logs -f <container_ID> --since="2022-09-11"``
      - 显示所有容器日志  ``docker-compose logs``
     - 更新：shut down the services, run ``docker-compose pull``
     - 容器:
