@@ -18,75 +18,7 @@
     - 镜像:
       - 删除：docker rmi imageID (必须先删除与其绑定的容器)
       - 启动与其绑定的容器：docker run imageID
-4. - Mysql
-    ```docker
-    # Use root/example as user/password credentials
-      version: '3.1'
-
-      services:
-
-        db:
-          image: mysql
-          # image: mysql: 5.7
-          command: --default-authentication-plugin=mysql_native_password
-          # restart: always
-          environment:
-            MYSQL_ROOT_PASSWORD: root
-          ports:
-            - 3306:3306
-          volumes:
-            - data:/var/lib/mysql
-        adminer:
-          image: adminer
-          # restart: always
-          ports:
-            - 8080:8080
-
-      volumes:
-        data:
-    ```
-  - EMQX
-
-    ```docker
-      ---
-      version: "4.3.10"
-      services:
-        emqx:
-          image: emqx/emqx
-          ports:
-            - 1883:1883
-            - 8081:8081
-            - 8083:8083
-            - 8084:8084
-            - 8883:8883
-            - 18083:18083
-    ```
-
-  - qbittorrent
-  
-    ```docker
-    ---
-    version: "2.1"
-    services:
-      qbittorrent:
-        image: lscr.io/linuxserver/qbittorrent
-        container_name: qbittorrent
-        environment:
-          - PUID=1000
-          - PGID=1000
-          - TZ=Europe/London
-          - WEBUI_PORT=8090
-        volumes:
-          - /path/to/appdata/config:/config
-          - /path/to/downloads:/downloads
-        ports:
-          - 6881:6881
-          - 6881:6881/udp
-          - 8090:8090
-        restart: unless-stopped
-    ```
-
-    - [frp](https://github.com/wong-hao/chirpstack-docker/tree/master/frp)
+  4. label不要使用lastest，需要自行动态查找升级，不然不会自动更新pull拉取
 
 ### 2 Aliyun
 **[阿里云服务器配置](https://help.aliyun.com/document_detail/25475.html?spm=a2c4g.11186623.2.14.81c071afVJYuXn#allowRemoteAccess)**
@@ -115,3 +47,7 @@
    - URL: http://influxdb:8086/
    - Organisation: my-org
    - Default Bucket: my-bucket
+
+### 6 frp
+1. 使用命令行启动时会自动在执行命令的本级目录寻找配置文件*.ini，若没有则自动创建“空文件夹”，需要注意
+2. frpc使用的端口需要在服务器安全组开放
