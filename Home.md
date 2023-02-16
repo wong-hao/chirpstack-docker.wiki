@@ -19,6 +19,7 @@
       - 删除：docker rmi imageID (必须先删除与其绑定的容器)
       - 启动与其绑定的容器：docker run imageID
   4. label不要使用lastest，需要自行动态查找升级，不然不会自动更新pull拉取
+  5. [docker compose文档](https://docs.docker.com/compose/compose-file/)
 
 ### 2 Aliyun
 **[阿里云服务器配置](https://help.aliyun.com/document_detail/25475.html?spm=a2c4g.11186623.2.14.81c071afVJYuXn#allowRemoteAccess)**
